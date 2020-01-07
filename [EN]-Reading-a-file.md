@@ -102,15 +102,15 @@ bool NextLine()
 ```
 
 ### Gets the current line as object.
-* **T >** Onde T é uma classe
-* **returns >** Returns a object of the current line</returns>
+* **T >** Where T is a class.
+* **returns >** Returns an object of the current line.
 ```
 T ReadCurrentLine<T>()
 ```
 
-### Gets the current line as object using mapping
-* **TEntity >** Onde T é uma classe
-* **returns >** Returns a object of the current line
+### Gets the current line as object using mapping.
+* **TEntity >** Where TEntity  is a class and a new instance.
+* **returns >** Returns an object of the current line.
 ```
 TEntity ReadCurrentLine<TEntity>(EntityMapping<TEntity> mapping)
 ```
