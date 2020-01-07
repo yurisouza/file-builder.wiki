@@ -1,4 +1,5 @@
 ## Escrevendo um arquivo
+
 ```
 var separator = ";";
 var file = new WriteFile(separator)
