@@ -1,25 +1,24 @@
-## Escrever um arquivo
-Quando vamos escrever um arquivo, construimos linha por linha.
+## Writing a file
 
 ```
 var separator = ";";
 var file = new WriteFile(separator)
 
 var header = new LineBuilder();
-header.AddTexts("nome", "sobrenome", "email");
+header.AddTexts("name", "lastname", "mail");
 
 file.AddHeader(header);
 
-//Podemos criar uma instancia de LineBuilder e adicioná-la ao arquivo.
+//We can create an instance of LineBuilder and add it to the file.
 var line = new LineBuilder();
 line.AddTexts("Iron", "Man", "man.iron@marvel.com");
 
-//Ou simplesmente declarar uma nova linha e adicionar o conteúdo. 
-//Enquanto não for declarado uma nova linha, o conteúdo será adicionado nessa linha atual.
+//Or simply declare a new line and add the content.
+//Until a new line is declared, content will be added to that current line.
 file.NewLine();
 file.AddTexts("Iron", "Man", "man.iron@marvel.com");
 
-//Também é possível adicionar em uma coluna específica.
+//You can also add a specific column.
 file.NewLine();
 file.AddText(2, "Man");
 file.AddText(1, "Iron");
@@ -28,15 +27,15 @@ file.AddText(3, "man.iron@marvel.com");
 Byte[] resultInByte = file.BuildFileStream();
 string resultInString = file.BuildFileString();
 ```
-O resultado do arquivo seria:
+The result of the file would be:
 ```
-nome;sobrenome;email
+name;lastname;mail
 Iron;Man;man.iron@marvel.com
 Iron;Man;man.iron@marvel.com
 Iron;Man;man.iron@marvel.com
 ```
 
-## Métodos disponíveis
+## Methods available
 
 ### Adds a header to the file.
 ```
@@ -49,25 +48,25 @@ void AddLine(LineBuilder line)
 ```
 
 ### Adds a text to the current line in the specific column.
-* **column >** Number of column. Minimum value it's 1.
-* **text >** Text to be insert at column.
+* **column >** Number of column. The minimum value it's 1.
+* **text >** Text to be inserted at the column.
 ```
 void AddText(int column, string text)
 ```
 
 ### Adds a text to the current line in the next column available.
-* **text >** Text to be insert at column available.</param>
+* **text >** Text to be inserted at the column available.
 ```
 void AddText(string text)
 ```
 
 ### Adds texts to the current line in columns available sequentially.
-* **texts >** Texts to be insert.
+* **texts >** Texts to be inserted.
 ```
 void AddTexts(params string[] texts)
 ```
 
-Builds the file with the header, if any, and all added lines.
+### Builds the file with the header, if any, and all added lines.
 * **returns >** Returns file as array byte.
 ```
 byte[] BuildFileStream()
