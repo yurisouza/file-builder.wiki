@@ -72,12 +72,12 @@ void AddTexts(params string[] texts)
 byte[] BuildFileStream()
 ```
 
-Cria o arquivo com o cabeçalho, se houver, e todas as linhas adicionadas.
+### Cria o arquivo com o cabeçalho, se houver, e todas as linhas adicionadas.
 ```
 string BuildFileString()
 ```
 
-Crie uma nova linha para o arquivo.
+### Crie uma nova linha para o arquivo.
 ```
 void NewLine()
 ```
